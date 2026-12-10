@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aeromesh-studio
+    runtime: docker
+    plan: standard          # 2 GB RAM recommended; free/starter (512 MB) will run out of memory in dense stereo
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: UPLOAD_TOKEN       # set a value in the Render dashboard to stop strangers using your CPU
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "400"
+      - key: MAX_VIDEO_SECONDS
+        value: "40"
+    disk:
+      name: aeromesh-data
+      mountPath: /data
+      sizeGB: 10

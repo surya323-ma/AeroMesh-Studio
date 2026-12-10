@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 140
+extend-exclude = ["pipeline/step*.py", "pipeline/render_*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501", "E701", "E702", "E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

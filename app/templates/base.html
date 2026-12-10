@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ app_name }}{% endblock %} · {{ tagline }}</title>
+<meta name="description" content="{{ app_name }} turns a drone video into a textured 3D building model using classical photogrammetry (SfM + MVS).">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Cpath d='M16 6l9 5v10l-9 5-9-5V11z' fill='none' stroke='%230b0f14' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="{{ url_for('main.index') }}" aria-label="{{ app_name }} home">
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14b8a6"/><path d="M16 6l9 5v10l-9 5-9-5V11z M16 16l9-5 M16 16v10 M16 16L7 11" fill="none" stroke="#0b0f14" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>{{ app_name }}</span>
+  </a>
+  <nav>
+    <a href="{{ url_for('main.index') }}#jobs">Projects</a>
+    <a href="{{ url_for('main.job_page', jid='demo') }}">Live demo</a>
+  </nav>
+</header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="foot">
+  <span>{{ app_name }} · classical photogrammetry (SIFT → SfM → MVS → TSDF mesh). Not metric-scaled. Research &amp; educational use.</span>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

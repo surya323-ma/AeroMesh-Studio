@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Drone photogrammetry</p>
+  <h1>{{ tagline }}</h1>
+  <p class="lead">Upload one drone video of a building. {{ app_name }} selects frames, recovers camera poses, builds a dense point cloud and a coloured mesh, then lets you orbit the result in your browser. No generated imagery, no invented geometry.</p>
+  <div class="cta">
+    <a class="btn primary" href="#upload">Start a reconstruction</a>
+    <a class="btn" href="{{ url_for('main.job_page', jid='demo') }}">Explore the demo model</a>
+  </div>
+</section>
+
+<section class="grid two" id="upload">
+  <form id="upload-form" class="card" novalidate>
+    <h2>New reconstruction</h2>
+    <label id="drop" class="drop" tabindex="0" for="video">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+      <strong id="drop-title">Drop a drone video here, or click to browse</strong>
+      <span id="drop-sub" class="muted">MP4 · MOV · MKV · up to {{ limits.mb }} MB · {{ limits.min_s }}–{{ limits.max_s }} seconds</span>
+      <input id="video" name="video" type="file" accept="video/*,.mkv" hidden>
+    </label>
+    <video id="preview" class="preview" controls muted playsinline hidden></video>
+    <div class="row">
+      <label class="field"><span>Project name</span><input name="name" id="name" maxlength="80" placeholder="e.g. Town hall, north side"></label>
+      <label class="field"><span>Watermark text</span><input name="brand" maxlength="40" placeholder="{{ app_name }}"></label>
+    </div>
+    {% if token_required %}<label class="field"><span>Access token</span><input name="token" type="password" autocomplete="off" required></label>{% endif %}
+    <label class="switch"><input type="checkbox" id="render" name="render" value="1" checked><span class="track"></span>
+      <span>Render explainer videos <small class="muted">(adds ~10% time; turn off for a faster run)</small></span></label>
+    <div id="bar" class="bar" hidden><i></i></div>
+    <p id="form-msg" class="msg" role="alert" hidden></p>
+    <button class="btn primary wide" id="submit" type="submit" disabled>Upload &amp; reconstruct</button>
+  </form>
+
+  <aside class="card">
+    <h2>For best results</h2>
+    <ul class="tips">
+      <li><b>Fly smoothly</b> in a slow arc or forward pass; avoid pure hovering and spinning in place.</li>
+      <li><b>Keep the building in view</b> for the whole clip with plenty of overlap between frames.</li>
+      <li><b>Good light, sharp focus.</b> Motion blur and reflective glass reduce accuracy.</li>
+      <li><b>Expect minutes, not seconds.</b> A 15 s 4K clip takes roughly 15–20 min on one CPU core.</li>
+    </ul>
+    <h3>Pipeline</h3>
+    <ol class="steps-mini">
+      <li>Frame selection</li><li>Feature matching</li><li>Camera poses (SfM)</li><li>Dense stereo (MVS)</li><li>Cleanup</li><li>Meshing (TSDF)</li><li>Videos</li>
+    </ol>
+  </aside>
+</section>
+
+<section id="jobs" class="card">
+  <div class="between"><h2>Projects</h2><button class="btn small" id="refresh" type="button">Refresh</button></div>
+  <ul id="job-list" class="jobs" aria-live="polite"><li class="muted">Loading…</li></ul>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/index.js') }}" defer></script>{% endblock %}

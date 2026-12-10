@@ -1,0 +1,10 @@
+.git
+data
+work
+input
+output
+reconstruction
+__pycache__
+*.pyc
+.venv
+tests
